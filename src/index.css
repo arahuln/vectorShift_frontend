@@ -1,0 +1,941 @@
+:root {
+  /* VectorShift extracted tokens */
+  --vs-purple-100: #e6ddfd;
+  --vs-purple-500: #bc7dff;
+  --vs-purple-900: #430b8a;
+
+  --vs-blue-300: #82cef3;
+  --vs-blue-600: #0985df;
+  --vs-ice-200: #c2d3ff;
+
+  --vs-bg: #131018;
+  --vs-white: #ffffff;
+
+  /* App aliases */
+  --color-bg: var(--vs-bg);
+  --color-text: rgba(255,255,255,0.92);
+  --color-muted: rgba(255,255,255,0.68);
+
+  /* Shared radii */
+  --r16: 16px;
+  --r22: 22px;
+  --r26: 26px;
+
+  /* Stroke + Fill (exact from inspect) */
+  --vs-stroke: linear-gradient(
+    rgba(100, 58, 226, 0.26) 0%,
+    rgba(64, 31, 147, 0.26) 100%
+  );
+
+  --vs-fill: linear-gradient(
+    rgba(0, 0, 0, 0.64) 0%,
+    rgba(28, 7, 78, 0.64) 100%
+  );
+
+  /* Exact inset highlights from inspect */
+  --vs-inset-highlight:
+    rgba(255, 255, 255, 0.64) 0px 1px 2px -1px inset,
+    rgba(255, 255, 255, 0.32) 0px -1px 2px -1px inset;
+
+  --vs-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  --vs-glow: 0 0 28px rgba(100, 58, 226, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: var(--color-bg);
+
+  /* subtle dotted background */
+  background-image: radial-gradient(circle, rgba(230, 221, 253, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+
+  color: var(--color-text);
+}
+
+/* --------------------------
+   React Flow global styling
+-------------------------- */
+
+.react-flow__node {
+  transition: transform 0.18s ease, filter 0.18s ease;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: move;
+  touch-action: none;
+}
+
+.react-flow__node-draggable {
+  cursor: move;
+}
+
+.react-flow__node:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 6px 16px rgba(19, 16, 24, 0.5)) drop-shadow(0 0 12px rgba(188, 125, 255, 0.25));
+}
+
+/* Keep global handles NORMAL. Don't force position globally. */
+/* NOT CONNECTED handles - muted/subdued but same size as connected */
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 999px !important;
+  background: radial-gradient(circle at 30% 30%, rgba(188, 125, 255, 0.6), rgba(67, 11, 138, 0.7) 60%, rgba(19, 16, 24, 0.9)) !important;
+  border: 1.5px solid rgba(188, 125, 255, 0.4) !important;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+    0 0 6px rgba(188, 125, 255, 0.3),
+    0 1px 3px rgba(19, 16, 24, 0.5) !important;
+  transition: box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  position: absolute !important;
+  opacity: 0.75;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.react-flow__handle::before {
+  content: '';
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
+}
+
+.react-flow__handle:hover:not(.connected) {
+  opacity: 0.9;
+  background: radial-gradient(circle at 30% 30%, rgba(188, 125, 255, 0.75), rgba(67, 11, 138, 0.8) 60%, rgba(19, 16, 24, 0.95)) !important;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(188, 125, 255, 0.5),
+    0 2px 5px rgba(19, 16, 24, 0.6) !important;
+  border-color: rgba(188, 125, 255, 0.6) !important;
+}
+
+/* CONNECTED handles - slightly more prominent using only theme colors, same size */
+.react-flow__handle.connected {
+  width: 12px !important;
+  height: 12px !important;
+  background: radial-gradient(circle at 30% 30%, rgba(188, 125, 255, 0.9), rgba(230, 221, 253, 0.7) 40%, rgba(67, 11, 138, 0.9) 65%, rgba(19, 16, 24, 0.98)) !important;
+  border: 1.5px solid rgba(188, 125, 255, 0.7) !important;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(188, 125, 255, 0.5),
+    0 2px 6px rgba(19, 16, 24, 0.6),
+    0 0 0 1px rgba(188, 125, 255, 0.4) !important;
+  opacity: 1 !important;
+  animation: pulseGlow 3s ease-in-out infinite;
+  position: absolute !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.react-flow__handle.connected::before {
+  width: 3px;
+  height: 3px;
+  top: 2.5px;
+  left: 2.5px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent);
+}
+
+.react-flow__handle.connected:hover {
+  box-shadow: 
+    inset 0 1px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(188, 125, 255, 0.6),
+    0 3px 8px rgba(19, 16, 24, 0.7),
+    0 0 0 1px rgba(188, 125, 255, 0.5) !important;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 
+      inset 0 1px 2px rgba(255, 255, 255, 0.4),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.4),
+      0 0 12px rgba(188, 125, 255, 0.5),
+      0 2px 6px rgba(19, 16, 24, 0.6),
+      0 0 0 1px rgba(188, 125, 255, 0.4);
+  }
+  50% {
+    box-shadow: 
+      inset 0 1px 2px rgba(255, 255, 255, 0.4),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.4),
+      0 0 14px rgba(188, 125, 255, 0.6),
+      0 2px 6px rgba(19, 16, 24, 0.6),
+      0 0 0 1px rgba(188, 125, 255, 0.5);
+  }
+}
+
+/* Edges */
+.react-flow__edge-path {
+  stroke: rgba(188, 125, 255, 0.65) !important;
+  stroke-width: 2.5 !important;
+  stroke-dasharray: 6 4 !important;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: rgba(188, 125, 255, 0.95) !important;
+  stroke-width: 3.5 !important;
+  stroke-dasharray: none !important;
+  filter: drop-shadow(0 0 4px rgba(188, 125, 255, 0.6));
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: rgba(188, 125, 255, 0.85) !important;
+  stroke-width: 3 !important;
+}
+
+/* Connection line (when dragging to create edge) */
+.react-flow__connection-line {
+  stroke: rgba(188, 125, 255, 0.75) !important;
+  stroke-width: 2.5 !important;
+  stroke-dasharray: 6 4 !important;
+}
+
+/* Edge markers (arrowheads) - match edge path colors */
+.react-flow__edge-marker {
+  fill: rgba(188, 125, 255, 0.65) !important;
+  stroke: rgba(188, 125, 255, 0.65) !important;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.react-flow__edge:hover .react-flow__edge-marker {
+  fill: rgba(188, 125, 255, 0.85) !important;
+  stroke: rgba(188, 125, 255, 0.85) !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-marker {
+  fill: rgba(188, 125, 255, 0.95) !important;
+  stroke: rgba(188, 125, 255, 0.95) !important;
+}
+
+/* Ensure marker path elements also match */
+.react-flow__edge-marker path {
+  fill: rgba(188, 125, 255, 0.65) !important;
+  stroke: rgba(188, 125, 255, 0.65) !important;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.react-flow__edge:hover .react-flow__edge-marker path {
+  fill: rgba(188, 125, 255, 0.85) !important;
+  stroke: rgba(188, 125, 255, 0.85) !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-marker path {
+  fill: rgba(188, 125, 255, 0.95) !important;
+  stroke: rgba(188, 125, 255, 0.95) !important;
+}
+
+/* Target SVG marker definitions in defs - these are shared across all edges */
+.react-flow svg defs marker path,
+.react-flow svg defs marker polygon,
+.react-flow svg defs marker polyline {
+  fill: rgba(188, 125, 255, 0.65) !important;
+  stroke: rgba(188, 125, 255, 0.65) !important;
+  stroke-width: 0 !important;
+}
+
+/* Target marker by common React Flow IDs - be more specific */
+.react-flow svg defs marker[id*="arrow"] path,
+.react-flow svg defs marker[id*="Arrow"] path,
+.react-flow svg defs marker[id*="arrow"] polygon,
+.react-flow svg defs marker[id*="Arrow"] polygon,
+.react-flow svg defs marker[id*="arrowclosed"] path,
+.react-flow svg defs marker[id*="arrowclosed"] polygon,
+.react-flow svg defs marker[id*="react-flow"] path,
+.react-flow svg defs marker[id*="react-flow"] polygon {
+  fill: rgba(188, 125, 255, 0.65) !important;
+  stroke: rgba(188, 125, 255, 0.65) !important;
+  stroke-width: 0 !important;
+}
+
+/* Override any inline fill colors that might be set */
+.react-flow svg defs marker path[fill],
+.react-flow svg defs marker polygon[fill],
+.react-flow svg defs marker path[fill="white"],
+.react-flow svg defs marker path[fill="#fff"],
+.react-flow svg defs marker path[fill="currentColor"],
+.react-flow svg defs marker polygon[fill="white"],
+.react-flow svg defs marker polygon[fill="#fff"],
+.react-flow svg defs marker polygon[fill="currentColor"] {
+  fill: rgba(188, 125, 255, 0.65) !important;
+}
+
+/* Target all markers globally - catch everything */
+.react-flow svg marker path,
+.react-flow svg marker polygon {
+  fill: rgba(188, 125, 255, 0.65) !important;
+  stroke: rgba(188, 125, 255, 0.65) !important;
+  stroke-width: 0 !important;
+}
+
+/* Controls styling */
+.react-flow__controls {
+  background: rgba(67, 11, 138, 0.45);
+  border: 1px solid rgba(188, 125, 255, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(19, 16, 24, 0.6), 0 0 12px rgba(188, 125, 255, 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Minimap styling - improved visibility and design */
+.react-flow__minimap {
+  background: rgba(26, 13, 58, 0.92) !important;
+  border: 1.5px solid rgba(188, 125, 255, 0.4) !important;
+  border-radius: 12px !important;
+  box-shadow: 
+    0 4px 20px rgba(19, 16, 24, 0.75),
+    0 0 20px rgba(188, 125, 255, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  position: relative;
+}
+
+/* Minimap mask - viewport indicator */
+.react-flow__minimap-mask {
+  fill: rgba(188, 125, 255, 0.25) !important;
+  stroke: rgba(188, 125, 255, 0.65) !important;
+  stroke-width: 2 !important;
+  stroke-dasharray: 4 4 !important;
+  filter: drop-shadow(0 0 4px rgba(188, 125, 255, 0.5));
+}
+
+/* Minimap node container - clip content */
+.react-flow__minimap > svg {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+/* Minimap nodes - better visibility */
+.react-flow__minimap .react-flow__minimap-node {
+  border-radius: 5px !important;
+  stroke: rgba(188, 125, 255, 0.3) !important;
+  stroke-width: 1.5 !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  transition: filter 0.2s ease;
+}
+
+.react-flow__minimap .react-flow__minimap-node:hover {
+  filter: drop-shadow(0 2px 4px rgba(188, 125, 255, 0.4)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  stroke: rgba(188, 125, 255, 0.5) !important;
+}
+
+/* Results/Display Panel Styling */
+.results-panel,
+.display-panel,
+.content-panel {
+  background: rgba(26, 13, 58, 0.95) !important;
+  border: 1px solid rgba(188, 125, 255, 0.35) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(19, 16, 24, 0.7), 0 0 16px rgba(188, 125, 255, 0.12) !important;
+  padding: 16px 20px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.results-panel h2,
+.results-panel h3,
+.display-panel h2,
+.display-panel h3,
+.content-panel h2,
+.content-panel h3 {
+  color: rgba(255, 255, 255, 0.92) !important;
+  margin: 0 0 12px 0 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+.results-panel pre,
+.results-panel code,
+.display-panel pre,
+.display-panel code,
+.content-panel pre,
+.content-panel code {
+  background: rgba(67, 11, 138, 0.4) !important;
+  border: 1px solid rgba(188, 125, 255, 0.2) !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-family: 'Monaco', 'Menlo', 'Consolas', monospace !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  overflow-x: auto !important;
+}
+
+.results-panel p,
+.display-panel p,
+.content-panel p {
+  color: rgba(255, 255, 255, 0.85) !important;
+  line-height: 1.6 !important;
+  margin: 8px 0 !important;
+}
+
+.react-flow__controls-button {
+  border-bottom: 1px solid rgba(188, 125, 255, 0.18);
+  border-radius: 0 !important;
+  color: #000000 !important;
+  background: transparent;
+}
+
+.react-flow__controls-button:first-child {
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom-left-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+  border-bottom: none !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(188, 125, 255, 0.14) !important;
+  color: #000000 !important;
+}
+
+.react-flow__controls-button svg {
+  fill: #000000 !important;
+  stroke: #000000 !important;
+  color: #000000 !important;
+}
+
+.react-flow__controls-button:hover svg {
+  fill: #000000 !important;
+  stroke: #000000 !important;
+  color: #000000 !important;
+}
+
+/* --------------------------
+   VectorShift surface (card/button)
+-------------------------- */
+
+.vsSurface16,
+.vsCard {
+  position: relative;
+  border-radius: var(--r16);
+  overflow: hidden;
+  background: rgba(19, 16, 24, 0.92);
+  box-shadow: var(--vs-shadow), var(--vs-glow), var(--vs-inset-highlight);
+}
+
+/* Stroke layer */
+.vsSurface16::before,
+.vsCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--vs-stroke);
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Fill layer */
+.vsSurface16::after,
+.vsCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--vs-fill);
+  opacity: 0.64;
+  pointer-events: none;
+}
+
+.vsSurface16 > *,
+.vsCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------
+   Node layout helpers
+-------------------------- */
+
+.base-node {
+  /* REMOVE hard purple background that conflicts with vsCard */
+  background: transparent !important;
+  border: none !important;
+}
+
+.vsNode {
+  width: 720px;
+  padding: 0;
+  border-radius: var(--r26);
+}
+
+/* If you want r26 specifically for nodes */
+.vsNode.vsCard {
+  border-radius: var(--r26);
+}
+.vsNode.vsCard::before,
+.vsNode.vsCard::after {
+  border-radius: var(--r26);
+}
+
+/* Header / body */
+.vsNodeHeader {
+  height: 104px;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  background: rgba(19, 16, 24, 0.92);
+  position: relative;
+  z-index: 2;
+}
+
+.vsNodeTitle {
+  font-size: 54px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.2px;
+}
+
+.vsNodeBody {
+  padding: 30px 32px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  background: rgba(19, 16, 24, 0.92);
+  position: relative;
+  z-index: 2;
+}
+
+/* Pills inside node */
+.vsPill {
+  height: 84px;
+  border-radius: var(--r22);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 38px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 44px;
+  font-weight: 560;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: rgba(19, 16, 24, 0.92);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.35), 0 0 20px rgba(100,58,226,0.12);
+}
+
+.vsPill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--vs-stroke);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.vsPill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--vs-fill);
+  opacity: 0.64;
+  pointer-events: none;
+}
+
+.vsPill > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep pill inputs/selects transparent */
+.vsPill input,
+.vsPill select {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.vsPill select {
+  background-image: inherit !important;
+}
+
+/* Correct placeholder selector: input inside pill */
+.vsPill input::placeholder {
+  color: rgba(255,255,255,0.55);
+  opacity: 1;
+}
+
+/* --------------------------
+   Inputs
+-------------------------- */
+
+input, textarea, select {
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: rgba(19, 16, 24, 0.55);
+  border: 1px solid rgba(188,125,255,0.25);
+  color: var(--color-text);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(230,221,253,0.65);
+  opacity: 0.7;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(188,125,255,0.55);
+  box-shadow: 0 0 0 3px rgba(188, 125, 255, 0.18);
+  background: rgba(19, 16, 24, 0.75);
+}
+
+/* Prevent global textarea styling from overriding the VS textarea */
+textarea.vsTextArea {
+  border: 1.5px dashed rgba(188,125,255,0.65) !important;
+  background: rgba(19, 16, 24, 0.92) !important;
+  border-radius: 14px !important;
+  padding: 14px 16px !important;
+}
+
+textarea.vsTextArea:focus {
+  border-color: rgba(188,125,255,0.95) !important;
+  background: rgba(19, 16, 24, 0.92) !important;
+  box-shadow: 0 0 0 3px rgba(188,125,255,0.16) !important;
+}
+
+/* --------------------------
+   VectorShift Textarea (canonical)
+-------------------------- */
+
+/* Outer container around the textarea (dark slab) */
+.vsTextBoxWrap {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow:
+    rgba(255,255,255,0.12) 0 1px 2px -1px inset,
+    rgba(0,0,0,0.35) 0 10px 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* The dashed input box itself */
+.vsTextArea {
+  width: 100%;
+  min-height: 120px;
+  resize: none;
+
+  background: rgba(19, 16, 24, 0.92) !important;
+  color: rgba(255,255,255,0.92);
+
+  border-radius: 14px;
+  border: 1.5px dashed rgba(188,125,255,0.65);
+
+  padding: 14px 16px;
+
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vsTextArea:focus {
+  border-color: rgba(188,125,255,0.95);
+  box-shadow: 0 0 0 3px rgba(188,125,255,0.16);
+}
+
+.vsTextArea::placeholder {
+  color: rgba(188,125,255,0.55);
+  opacity: 1;
+}
+
+/* LLM content box - ensure solid background */
+.llm-content-box {
+  background-color: #430B8A !important;
+  opacity: 1 !important;
+}
+
+/* LLM node border */
+.base-node.llm-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* LLM node handles - uses global consistent style */
+
+/* Input node border */
+.base-node.input-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* Output node border */
+.base-node.output-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* Number node border */
+.base-node.number-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* Condition node border */
+.base-node.condition-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* Transform node border */
+.base-node.transform-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* Filter node border */
+.base-node.filter-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* Aggregate node border */
+.base-node.aggregate-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* Text node border */
+.base-node.text-node {
+  border: 1px solid #bc7dff !important;
+}
+
+/* All node handles use global consistent styles - no node-specific overrides needed */
+
+
+/* --------------------------
+   Custom handle style (optional)
+   IMPORTANT: do NOT force top/left here.
+   Let ReactFlow position handles.
+-------------------------- */
+
+.vsHandle {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 999px !important;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.35), rgba(160,90,255,0.85)) !important;
+  border: 3px solid rgba(210,180,255,0.9) !important;
+  box-shadow: 0 0 14px rgba(160,90,255,0.45) !important;
+}
+
+/* --------------------------
+   Modal Animations
+-------------------------- */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide number input spinner arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* For number inputs inside nodes */
+.base-node input[type="number"]::-webkit-inner-spin-button,
+.base-node input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+  display: none;
+}
+
+.base-node input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablet and below (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .base-node {
+    min-width: 240px !important;
+  }
+
+  .react-flow__controls {
+    transform: scale(0.9);
+  }
+
+  .react-flow__minimap {
+    width: 120px !important;
+    height: 80px !important;
+  }
+}
+
+/* Mobile and below (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Node sizing */
+  .base-node {
+    min-width: 200px !important;
+  }
+
+  /* Font sizes in nodes */
+  .base-node input,
+  .base-node select,
+  .base-node textarea {
+    font-size: 14px !important;
+  }
+
+  /* Toolbar adjustments */
+  .pipeline-toolbar {
+    padding: 8px 12px !important;
+  }
+
+  .pipeline-toolbar h2 {
+    font-size: 13px !important;
+  }
+
+  .pipeline-toolbar span {
+    font-size: 11px !important;
+  }
+
+  /* Controls and minimap */
+  .react-flow__controls {
+    transform: scale(0.8);
+    bottom: 10px !important;
+    left: 10px !important;
+  }
+
+  .react-flow__minimap {
+    width: 100px !important;
+    height: 70px !important;
+    bottom: 10px !important;
+    right: 10px !important;
+  }
+
+  /* Submit button */
+  .submit-button-container {
+    padding: 8px 12px !important;
+  }
+
+  .submit-button {
+    padding: 6px 16px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Small mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  /* Node sizing */
+  .base-node {
+    min-width: 180px !important;
+    padding: 4px !important;
+  }
+
+  /* Font sizes */
+  .base-node input,
+  .base-node select,
+  .base-node textarea {
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+  }
+
+  /* Toolbar */
+  .pipeline-toolbar {
+    padding: 6px 10px !important;
+  }
+
+  .pipeline-toolbar h2 {
+    font-size: 12px !important;
+  }
+
+  .pipeline-toolbar span {
+    font-size: 10px !important;
+  }
+
+  /* Draggable nodes */
+  .draggable-node {
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+    height: 28px !important;
+  }
+
+  /* Controls and minimap - keep minimap visible but smaller */
+  .react-flow__controls {
+    transform: scale(0.75);
+    bottom: 8px !important;
+    left: 8px !important;
+  }
+
+  .react-flow__minimap {
+    width: 80px !important;
+    height: 60px !important;
+    bottom: 8px !important;
+    right: 8px !important;
+  }
+
+  /* Submit button */
+  .submit-button-container {
+    padding: 6px 10px !important;
+  }
+
+  .submit-button {
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+  }
+
+  /* Node body padding */
+  .base-node > div[style*="backgroundColor: '#1a0d3a'"] {
+    padding: 12px !important;
+  }
+
+  /* Input/select min heights */
+  .base-node input,
+  .base-node select {
+    min-height: 32px !important;
+  }
+}
